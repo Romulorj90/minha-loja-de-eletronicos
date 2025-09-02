@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Roboto, sans-serif;
+}
+
+.container {
+    max-width: 1024px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* HEADER */
+header {
+    background: #f8f8f8;
+    padding: 16px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #333;
+}
+
+/* SOBRE */
+.sobre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Centraliza horizontalmente */
+    gap: 24px;
+    margin: 40px auto;
+}
+
+.sobre-img,
+.sobre-texto {
+    flex: 1;
+    /* divide o espaço igualmente */
+}
+
+.sobre img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.sobre-texto {
+    flex: 1;
+}
+
+/* PRODUTOS */
+.produtos h2 {
+    margin-bottom: 24px;
+}
+
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* 4 produtos lado a lado no desktop */
+    gap: 16px;
+}
+
+.produto {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    /* organiza o conteúdo em coluna */
+    justify-content: space-between;
+}
+
+.produto img {
+    width: 100%;
+    /* ocupa a largura do card */
+    max-height: 200px;
+    /* altura máxima */
+    object-fit: contain;
+    /* mantém proporção sem distorcer */
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.produto h3 {
+    margin: 8px 0;
+}
+
+.produto p {
+    flex-grow: 1;
+    /* ocupa espaço e empurra o botão para baixo */
+}
+
+.produto button {
+    margin-top: auto;
+    /* fixa o botão no fim do card */
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    background: #333;
+    color: white;
+    cursor: pointer;
+}
+
+.produto button:hover {
+    background: #555;
+}
+
+/* RESPONSIVIDADE */
+
+/* Tablet (até 1023px) → 2 produtos por linha */
+@media screen and (max-width: 1023px) {
+    .grid-produtos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sobre {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Mobile (até 640px) → 1 produto por linha */
+@media screen and (max-width: 640px) {
+    .grid-produtos {
+        grid-template-columns: 1fr;
+    }
+
+    header .container {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
